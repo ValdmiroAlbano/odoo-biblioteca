@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulário -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Adicionar livros">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="author" />
+                    </group>
+                    <group>
+                        <field name="image" widget="image" />
+                    </group>
+                    <notebook>
+                        <page string="Mas sobre livros">
+                            <group>
+                                <field name="release_date" string="Data de lancamento" />
+                                <field name="pages" string="Paginas" />
+                                <field name="available" string="Disponibilidade" />
+                            </group>
+                        </page>
+                        <page string="Precos">
+                            <group>
+                                <field name="price" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Lista -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="author" />
+                <field name="release_date" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search-->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="release_date" />
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban-->
+    <record id="view_kanban_library_book" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name" />
+                <field name="author" />
+                <field name="release_date" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card">
+                            <div class="o_kanban_image">
+                                <field name="image" widget="image" />
+                            </div>
+                            <div class="o_kanban_details">
+                                <strong>
+                                    <field name="name" />
+                                </strong>
+                                <br />
+                                <span>
+                                    <field name="author" />
+                                </span>
+                                <br />
+                                <span>
+                                    <field name="release_date" />
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- Ação -->
+    <record id="action_library_books" model="ir.actions.act_window">
+        <field name="name">Livros</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_library_root" name="Biblioteca" sequence="10" />
+    <!-- Submenu -->
+    <menuitem id="menu_library_book"
+        name="Livros"
+        parent="menu_library_root"
+        action="action_library_books"
+        sequence="20" />
+f
+</odoo>
